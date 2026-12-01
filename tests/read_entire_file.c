@@ -28,6 +28,13 @@ int main(void)
     set_log_handler(saved_log_handler);
     printf("missing file: ok=%s, error_counter=%zu, count=%zu\n", ok ? "true" : "false", error_counter, sb.count);
 
+    String_Builder exact = {0};
+    char block[NOB_DA_INIT_CAP];
+    memset(block, 'a', sizeof(block));
+    if (!write_entire_file("exact.txt", block, sizeof(block))) return 1;
+    if (!read_entire_file("exact.txt", &exact)) return 1;
+    printf("exact fit: count=%zu, capacity=%zu\n", exact.count, exact.capacity);
+
 #ifndef _WIN32
     if (mkfifo("fifo", 0644) < 0) return 1;
     pid_t pid = fork();

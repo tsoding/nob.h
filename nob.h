@@ -2583,16 +2583,18 @@ NOBDEF bool nob_read_entire_file(const char *path, Nob_String_Builder *sb)
     }
 
     for (;;) {
-        nob_da_reserve(sb, sb->count + 1);
+        if (sb->count == sb->capacity) {
+            int c = fgetc(f);
+            if (c == EOF) break;
+            nob_da_append(sb, (char)c);
+        }
         size_t n = fread(sb->items + sb->count, 1, sb->capacity - sb->count, f);
         sb->count += n;
-        if (n == 0) {
-            if (ferror(f)) {
-                // TODO: Afaik, ferror does not set errno. So the error reporting in defer is not correct in this case.
-                nob_return_defer(false);
-            }
-            break;
-        }
+        if (n == 0) break;
+    }
+    if (ferror(f)) {
+        // TODO: Afaik, ferror does not set errno. So the error reporting in defer is not correct in this case.
+        nob_return_defer(false);
     }
 
 defer:
