@@ -1622,7 +1622,7 @@ static Nob_Proc nob__cmd_start_process(Nob_Cmd cmd, Nob_Fd *fdin, Nob_Fd *fdout,
 
         if (execvp(cmd.items[0], (char * const*) cmd_null.items) < 0) {
             nob_log(NOB_ERROR, "Could not exec child process for %s: %s", cmd.items[0], strerror(errno));
-            exit(1);
+            _exit(1);
         }
         NOB_UNREACHABLE("nob_cmd_run_async_redirect");
     }
