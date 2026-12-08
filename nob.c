@@ -1,6 +1,7 @@
 #include "shared.h"
 
 const char *test_names[] = {
+    "read_entire_file",
     "nob_string_view",
     "cmd_redirect",
     "cmd_args_passing",
