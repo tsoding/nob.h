@@ -970,6 +970,8 @@ NOBDEF int nob_sv_find(Nob_String_View haystack, Nob_String_View needle);
 #define NOB_SVLIT_STATIC(lit) {.count = sizeof(lit)-1, .data = (lit)}
 
 #define NOB_SVNULL ((Nob_String_View){0})
+
+#define NOB_SB_Fmt2 NOB_SV_Fmt2
 // printf macros for String_View
 #ifndef NOB_SV_Fmt2
 #define NOB_SV_Fmt2 ".*s"
@@ -3175,6 +3177,7 @@ NOBDEF char *nob_temp_running_executable_path(void)
         #define sv_utf8_len nob_sv_utf8_len
         #define bytes_for_utf8 nob_bytes_for_utf8
         #define SVNULL NOB_SVNULL
+        #define SB_Fmt2 NOB_SB_Fmt2
         #define SV_Fmt2 NOB_SV_Fmt2
         #define sb_to_sv nob_sb_to_sv
         #define win32_error_message nob_win32_error_message
