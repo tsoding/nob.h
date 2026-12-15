@@ -2044,7 +2044,11 @@ NOBDEF void nob_default_log_handler(Nob_Log_Level level, const char *fmt, va_lis
 
     size_t mark = nob_temp_save();
     const char *msg = nob_temp_vsprintf(fmt, args);
-    fprintf(stderr, "%s%s\n", prefix, msg);
+    int msg_len = strlen(msg);
+    fprintf(stderr, "%s%s", prefix, msg);
+    if (msg_len && *(msg + msg_len - 1) != '\n') {
+        fprintf(stderr, "\n");
+    }
     nob_temp_rewind(mark);
 }
 
@@ -2077,7 +2081,11 @@ NOBDEF void nob_cancer_log_handler(Nob_Log_Level level, const char *fmt, va_list
 
     size_t mark = nob_temp_save();
     const char *msg = nob_temp_vsprintf(fmt, args);
-    fprintf(stderr, "%s%s\n", prefix, msg);
+    int msg_len = strlen(msg);
+    fprintf(stderr, "%s%s", prefix, msg);
+    if (msg_len && *(msg + msg_len - 1) != '\n') {
+        fprintf(stderr, "\n");
+    }
     nob_temp_rewind(mark);
 }
 
