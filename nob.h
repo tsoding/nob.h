@@ -431,7 +431,7 @@ NOBDEF void nob_dir_entry_close(Nob_Dir_Entry dir);
 //     nob_log(INFO, "%zu: %d", index, *x);
 // }
 // ```
-#define nob_da_foreach(Type, it, da) for (Type *it = (da)->items; it < (da)->items + (da)->count; ++it)
+#define nob_da_foreach(Type, it, da) if ((da)->count > 0) for (Type *it = (da)->items; it < (da)->items + (da)->count; ++it)
 
 // The Fixed Array append. `items` fields must be a fixed size array. Its size determines the capacity.
 #define nob_fa_append(fa, item) \
@@ -2840,11 +2840,9 @@ NOBDEF Nob_String_View nob_sv_from_cstr(const char *cstr)
 
 NOBDEF bool nob_sv_eq(Nob_String_View a, Nob_String_View b)
 {
-    if (a.count != b.count) {
-        return false;
-    } else {
-        return memcmp(a.data, b.data, a.count) == 0;
-    }
+    if (a.count != b.count) return false;
+    if (a.count == 0) return true;
+    return memcmp(a.data, b.data, a.count) == 0;
 }
 
 NOBDEF bool nob_sv_end_with(Nob_String_View sv, const char *cstr)
