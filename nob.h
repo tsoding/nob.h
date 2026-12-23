@@ -219,7 +219,7 @@ NOBDEF void nob__panicf(const char *file, int line, const char *label, const cha
 
 #define NOB_ARRAY_LEN(array) (sizeof(array)/sizeof(array[0]))
 #define NOB_ARRAY_GET(array, index) \
-    (NOB_ASSERT((size_t)index < NOB_ARRAY_LEN(array)), array[(size_t)index])
+    (array)[(NOB_ASSERT((size_t)(index) < NOB_ARRAY_LEN(array)), (size_t)(index))]
 
 typedef enum {
     NOB_INFO,
