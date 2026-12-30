@@ -2611,11 +2611,7 @@ NOBDEF bool nob_read_entire_file(const char *path, Nob_String_Builder *sb)
     if (fseek(f, 0, SEEK_SET) < 0) nob_return_defer(false);
 
     new_count = sb->count + m;
-    if (new_count > sb->capacity) {
-        sb->items = NOB_DECLTYPE_CAST(sb->items)NOB_REALLOC(sb->items, new_count);
-        NOB_ASSERT(sb->items != NULL && "Buy more RAM lool!!");
-        sb->capacity = new_count;
-    }
+    nob_da_reserve(sb, new_count);
 
     fread(sb->items + sb->count, m, 1, f);
     if (ferror(f)) {
